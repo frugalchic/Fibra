@@ -5,158 +5,155 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>FIBRA by Frugal Chic</title>
 
-  <!-- Fonts: bold modern + cursive accent -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
     :root{
-      /* Frugal Chic: cream editorial */
       --bg:#f6f1e8;
-      --panel:#fbf7ef;
-      --panel2:#ffffff;
+      --paper:#fbf7ef;
       --card:#ffffff;
-
+      --ink:rgba(12,12,13,.92);
+      --muted:rgba(12,12,13,.62);
+      --faint:rgba(12,12,13,.42);
       --border:rgba(12,12,13,.10);
       --border2:rgba(12,12,13,.14);
-
-      --text:rgba(12,12,13,.92);
-      --muted:rgba(12,12,13,.62);
-      --muted2:rgba(12,12,13,.45);
-
+      --shadow: 0 18px 60px rgba(12,12,13,.12);
+      --radius:18px;
+      --ok:rgba(26,160,110,.12);
+      --warn:rgba(210,140,40,.12);
+      --bad:rgba(200,60,60,.10);
       --chip:rgba(12,12,13,.05);
       --chip2:rgba(12,12,13,.08);
-
-      --accent:#0c0c0d;
-
-      --ok:rgba(26, 160, 110, .12);
-      --warn:rgba(210, 140, 40, .12);
-      --bad:rgba(200, 60, 60, .10);
-
-      --shadow: 0 18px 60px rgba(12,12,13,.14);
-      --radius:18px;
     }
-
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
       margin:0;
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
       background:
         radial-gradient(900px 600px at 20% 0%, rgba(12,12,13,.06), transparent 60%),
         radial-gradient(900px 600px at 85% 20%, rgba(12,12,13,.04), transparent 60%),
         var(--bg);
-      color:var(--text);
-      letter-spacing:-0.01em;
     }
     a{color:inherit;text-decoration:none}
-    .wrap{max-width:1200px;margin:0 auto;padding:20px 18px 92px}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 110px;}
 
-    /* Topbar */
+    /* Top bar */
     .topbar{
-      position:sticky;top:0;z-index:50;
-      background: linear-gradient(to bottom, rgba(246,241,232,.92), rgba(246,241,232,.80), rgba(246,241,232,0));
+      position:sticky;top:0;z-index:999;
+      background: linear-gradient(to bottom, rgba(246,241,232,.94), rgba(246,241,232,.85), rgba(246,241,232,0));
       backdrop-filter: blur(10px);
       border-bottom:1px solid rgba(12,12,13,.06);
     }
     .topbar-inner{
-      max-width:1200px;margin:0 auto;padding:16px 18px;
-      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      max-width:1100px;margin:0 auto;padding:14px 16px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      pointer-events:auto;
     }
-    .brand{
-      display:flex;align-items:center;gap:12px;line-height:1;
-      min-width: 220px;
-    }
-    .brand img{
-      height:34px;width:auto;display:block;
-    }
-    .brand .logo{
-      font-weight:800;letter-spacing:.12em;font-size:14px;
-    }
-    .brand .by{
-      font-family:Caveat, cursive;
-      color:var(--muted);
-      margin-top:2px;
-      font-size:18px;
-      line-height:1;
-    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:220px}
+    .brand img{height:32px;width:auto;display:block}
+    .brand .wordmark{font-weight:800;letter-spacing:.14em;font-size:13px}
+    .brand .by{font-family:Caveat,cursive;color:var(--muted);font-size:20px;line-height:1}
 
     .nav{
-      display:flex;gap:14px;align-items:center;
+      display:flex;gap:8px;align-items:center;
+      padding:6px;border-radius:999px;
       border:1px solid rgba(12,12,13,.08);
       background: rgba(255,255,255,.55);
-      padding:6px;
-      border-radius:999px;
     }
     .nav button{
-      border:0;background:transparent;color:var(--muted);
-      padding:8px 12px;border-radius:999px;cursor:pointer;
-      font-weight:700;font-size:13px;
+      appearance:none;
+      border:0;
+      background:transparent;
+      padding:9px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:13px;
+      color:var(--muted);
+      line-height:1;
     }
-    .nav button.active{background:rgba(12,12,13,.08);color:var(--text)}
-    .actions{display:flex;gap:10px;align-items:center;}
+    .nav button.active{
+      background: rgba(12,12,13,.08);
+      color:var(--ink);
+    }
+    .rightActions{display:flex;gap:10px;align-items:center}
     .iconBtn{
-      width:38px;height:38px;border-radius:12px;
+      width:38px;height:38px;border-radius:14px;
       border:1px solid rgba(12,12,13,.10);
       background: rgba(255,255,255,.60);
-      color:var(--text);
       cursor:pointer;
       display:grid;place-items:center;
+      font-weight:900;
+      user-select:none;
     }
 
-    /* Hero */
+    /* Pages */
+    .page{display:none}
+    .page.active{display:block}
+
     .hero{
-      padding:18px 0 12px;
-      display:flex;justify-content:space-between;align-items:flex-end;gap:18px;
+      padding:16px 0 10px;
+      display:flex;justify-content:space-between;align-items:flex-end;gap:14px;
     }
-    .hero h1{margin:0;font-size:30px;letter-spacing:-0.04em;}
-    .hero p{margin:8px 0 0;color:var(--muted);max-width:64ch;font-size:14px;line-height:1.45;}
-    .hero .note{
-      font-family:Caveat, cursive;
-      color:var(--muted);
-      font-size:22px;
-      text-align:right;
-      white-space:nowrap;
-    }
+    .hero h1{margin:0;font-size:30px;letter-spacing:-0.04em}
+    .hero p{margin:8px 0 0;color:var(--muted);max-width:68ch;font-size:14px;line-height:1.5}
+    .scrib{font-family:Caveat,cursive;color:var(--muted);font-size:22px;white-space:nowrap}
 
-    /* Panels + fields */
     .panel{
       border:1px solid rgba(12,12,13,.08);
       background: rgba(255,255,255,.58);
       border-radius: var(--radius);
       padding:14px;
-      box-shadow: 0 10px 30px rgba(12,12,13,.06);
+      box-shadow: 0 12px 34px rgba(12,12,13,.06);
+    }
+
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .hero{flex-direction:column;align-items:flex-start}
+      .scrib{white-space:normal}
+      .brand{min-width:unset}
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns:1fr}
     }
 
     .filters{
       display:grid;
       grid-template-columns: 1.2fr 1fr 1fr;
       gap:12px;
-      align-items:stretch;
     }
-    @media (max-width: 980px){
-      .filters{grid-template-columns:1fr}
-      .hero{flex-direction:column;align-items:flex-start}
-      .hero .note{text-align:left}
-      .brand{min-width:unset}
-    }
+    @media (max-width: 980px){ .filters{grid-template-columns:1fr} }
 
     .field label{
       display:flex;justify-content:space-between;gap:10px;
-      color:var(--muted);font-size:12px;font-weight:700;margin-bottom:8px;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:8px;
     }
-    .field input[type="text"], .field select{
+    .field input[type="text"], .field input[type="url"], .field input[type="number"], .field textarea, .field select{
       width:100%;
       background: rgba(255,255,255,.85);
       border:1px solid rgba(12,12,13,.10);
-      color:var(--text);
+      color:var(--ink);
       padding:10px 12px;
       border-radius:14px;
       outline:none;
       font-size:14px;
     }
-    .field input::placeholder{color:rgba(12,12,13,.35)}
+    .field textarea{min-height:96px;resize:vertical}
+    .field input::placeholder, .field textarea::placeholder{color:rgba(12,12,13,.35)}
+
     .rangeWrap{
       display:flex;gap:10px;align-items:center;
       background: rgba(255,255,255,.85);
@@ -164,76 +161,40 @@
       padding:10px 12px;border-radius:14px;
     }
     input[type="range"]{width:100%}
-    .tiny{
-      font-size:12px;color:var(--muted);
-      min-width:58px;text-align:right;
-      font-variant-numeric: tabular-nums;
-    }
-    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .tiny{font-size:12px;color:var(--muted);min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
+
+    .chipRow{display:flex;flex-wrap:wrap;gap:8px}
     .chip{
       border:1px solid rgba(12,12,13,.10);
       background: rgba(255,255,255,.70);
       color:var(--muted);
       padding:8px 10px;border-radius:999px;
-      font-size:12px;font-weight:800;
-      cursor:pointer;
-      user-select:none;
+      font-size:12px;font-weight:900;
+      cursor:pointer;user-select:none;
     }
-    .chip.on{background:rgba(12,12,13,.08);color:var(--text);border-color:rgba(12,12,13,.14)}
-    .chip .mini{
-      font-family:Caveat, cursive;
-      font-size:16px;
-      color:var(--muted);
-      margin-left:6px;
-      font-weight:700;
-    }
-
-    /* Grid/cards */
-    .grid{
-      margin-top:14px;
-      display:grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap:14px;
-    }
-    @media (max-width: 980px){.grid{grid-template-columns: repeat(2, minmax(0,1fr));}}
-    @media (max-width: 640px){.grid{grid-template-columns: 1fr;}}
+    .chip.on{background:rgba(12,12,13,.08);color:var(--ink);border-color:rgba(12,12,13,.14)}
 
     .card{
       background: rgba(255,255,255,.82);
       border:1px solid rgba(12,12,13,.10);
       border-radius: 20px;
       overflow:hidden;
-      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      box-shadow: 0 16px 44px rgba(12,12,13,.06);
       display:flex;flex-direction:column;
       min-height: 380px;
-      box-shadow: 0 16px 40px rgba(12,12,13,.06);
     }
-    .card:hover{
-      transform: translateY(-2px);
-      border-color: rgba(12,12,13,.16);
-      background: rgba(255,255,255,.92);
-    }
-
     .img{
-      height:230px;
+      height:210px;
       background: rgba(12,12,13,.04);
       position:relative;
       overflow:hidden;
     }
-    .img img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      display:block;
-      filter: saturate(.98) contrast(.98);
-    }
+    .img img{width:100%;height:100%;object-fit:cover;display:block}
     .img::after{
-      content:"";
-      position:absolute;inset:0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.08));
+      content:"";position:absolute;inset:0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.10));
       pointer-events:none;
     }
-
     .badges{
       position:absolute;left:12px;right:12px;top:12px;
       display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
@@ -241,81 +202,49 @@
     .badge{
       display:inline-flex;align-items:center;gap:8px;
       border:1px solid rgba(255,255,255,.35);
-      background: rgba(255,255,255,.72);
+      background: rgba(255,255,255,.74);
       padding:7px 10px;border-radius:999px;
       font-size:12px;font-weight:900;
       backdrop-filter: blur(10px);
     }
-    .badge small{font-weight:800;color:rgba(12,12,13,.55);letter-spacing:0}
-
+    .badge small{font-weight:800;color:rgba(12,12,13,.55)}
     .status{
       font-weight:900;
       padding:7px 10px;border-radius:999px;
       border:1px solid rgba(255,255,255,.35);
-      background: rgba(255,255,255,.72);
+      background: rgba(255,255,255,.74);
       font-size:12px;
     }
     .status.pass{background: var(--ok);border-color: rgba(26,160,110,.18)}
     .status.fail{background: var(--bad);border-color: rgba(200,60,60,.16)}
-
-    .dealBadge{
-      position:absolute;
-      left:12px; bottom:12px;
-      display:inline-flex;align-items:center;gap:8px;
+    .deal{
+      position:absolute;left:12px;bottom:12px;
       padding:7px 10px;border-radius:999px;
-      font-size:12px;font-weight:900;
-      background: var(--warn);
       border:1px solid rgba(210,140,40,.18);
+      background: var(--warn);
+      font-size:12px;font-weight:900;
       backdrop-filter: blur(10px);
     }
-    .dealBadge b{letter-spacing:-.01em}
 
-    .cardBody{
+    .body{
       padding:14px;
       display:flex;flex-direction:column;gap:10px;
       flex:1;
     }
-    .retailer{
-      color:rgba(12,12,13,.60);
-      font-size:12px;
-      letter-spacing:0.12em;
-      text-transform:uppercase;
-      font-weight:900;
-    }
-    .title{
-      font-size:15px;font-weight:800;line-height:1.25;
-      letter-spacing:-0.02em;
-      min-height: 38px;
-    }
-    .priceRow{
-      display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-    }
+    .ret{color:rgba(12,12,13,.60);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:900}
+    .title{font-size:15px;font-weight:900;line-height:1.25;letter-spacing:-0.02em}
+    .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
     .price{font-size:18px;font-weight:900}
-    .price .old{
-      color:rgba(12,12,13,.45);
-      text-decoration: line-through;
-      font-weight:800;
-      font-size:13px;
-      margin-left:8px;
-    }
-    .meta{
-      color:rgba(12,12,13,.60);
-      font-size:12px;
-      font-variant-numeric: tabular-nums;
-    }
-    .anno{
-      font-family:Caveat, cursive;
-      font-size:20px;
-      color:rgba(12,12,13,.60);
-      margin-top:2px;
-    }
-    .cardActions{
-      display:flex;gap:10px;margin-top:auto;align-items:center;
-    }
+    .price .old{font-size:13px;font-weight:800;color:rgba(12,12,13,.45);text-decoration:line-through;margin-left:8px}
+    .meta{font-size:12px;color:rgba(12,12,13,.62);font-variant-numeric:tabular-nums}
+    .anno{font-family:Caveat,cursive;font-size:20px;color:rgba(12,12,13,.62);margin-top:2px}
+
+    .actions{display:flex;gap:10px;align-items:center;margin-top:auto}
     .btn{
+      appearance:none;
       border:1px solid rgba(12,12,13,.12);
       background: rgba(255,255,255,.85);
-      color:var(--text);
+      color:var(--ink);
       padding:10px 12px;border-radius:14px;
       font-weight:900;font-size:13px;
       cursor:pointer;
@@ -332,85 +261,45 @@
       background: transparent;
       border-color: rgba(12,12,13,.10);
       color: rgba(12,12,13,.62);
+      width:auto;
     }
 
-    /* Compare tray */
-    .tray{
-      position:fixed;left:0;right:0;bottom:18px;
-      display:flex;justify-content:center;
-      z-index:60;
-      pointer-events:none;
+    /* Saved list */
+    .savedList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+    @media (max-width: 860px){.savedList{grid-template-columns:1fr}}
+    .savedItem{
+      padding:14px;border-radius:20px;
+      border:1px solid rgba(12,12,13,.10);
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 16px 40px rgba(12,12,13,.06);
+      display:flex;gap:12px;align-items:flex-start;
     }
-    .tray-inner{
-      pointer-events:auto;
-      width:min(860px, calc(100% - 36px));
-      background: rgba(255,255,255,.78);
-      border:1px solid rgba(12,12,13,.12);
-      backdrop-filter: blur(14px);
-      border-radius: 20px;
-      padding:12px;
-      box-shadow: var(--shadow);
-      display:flex;gap:10px;align-items:center;justify-content:space-between;
-    }
-    .slots{display:flex;gap:10px;align-items:center}
-    .slot{
-      width:220px;max-width:28vw;
-      border:1px dashed rgba(12,12,13,.22);
-      border-radius: 16px;
-      padding:10px;
-      color:rgba(12,12,13,.62);
-      font-size:12px;font-weight:800;
-      display:flex;gap:10px;align-items:center;
-    }
-    .slot.filled{
-      border-style:solid;
-      background: rgba(12,12,13,.05);
-      border-color: rgba(12,12,13,.14);
-      color:var(--text);
-    }
-    .slot .dot{
-      width:10px;height:10px;border-radius:50%;
-      background: rgba(12,12,13,.25);
+    .thumb{
+      width:86px;height:86px;border-radius:18px;
+      background: rgba(12,12,13,.04);
+      border:1px solid rgba(12,12,13,.10);
+      overflow:hidden;
       flex:0 0 auto;
     }
-    .slot.filled .dot{background: rgba(12,12,13,.55)}
-    .tray-actions{display:flex;gap:10px;align-items:center}
-    .cta{
-      border:1px solid rgba(12,12,13,.16);
-      background: rgba(12,12,13,.08);
-      color:var(--text);
-      padding:10px 14px;border-radius:14px;
-      font-weight:900;font-size:13px;
-      cursor:pointer;
-    }
-    .cta:disabled{opacity:.45;cursor:not-allowed;}
-    .clear{
-      border:1px solid rgba(12,12,13,.10);
-      background: transparent;
-      color: rgba(12,12,13,.62);
-      padding:10px 12px;border-radius:14px;
-      font-weight:900;font-size:13px;
-      cursor:pointer;
-    }
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .savedItem h4{margin:0 0 6px;font-size:14px;letter-spacing:-0.02em}
+    .savedMeta{color:rgba(12,12,13,.62);font-size:12px;line-height:1.4}
+    .savedScrib{font-family:Caveat,cursive;color:rgba(12,12,13,.62);font-size:22px;margin-top:6px}
+    .rowBtns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 
-    /* Pages */
-    .page{display:none}
-    .page.active{display:block}
-
-    /* Modal */
+    /* Modal (Add Product) */
     .modal{
-      position:fixed;inset:0;z-index:80;
-      display:none;
-      align-items:center;justify-content:center;
+      position:fixed;inset:0;z-index:1000;
+      display:none;align-items:center;justify-content:center;
       background: rgba(12,12,13,.40);
-      padding:18px;
+      padding:16px;
     }
     .modal.on{display:flex}
     .modalCard{
-      width:min(980px, 100%);
+      width:min(760px, 100%);
       background: rgba(255,255,255,.92);
       border:1px solid rgba(12,12,13,.12);
-      border-radius: 22px;
+      border-radius:22px;
       box-shadow: var(--shadow);
       overflow:hidden;
     }
@@ -421,115 +310,24 @@
       background: rgba(255,255,255,.85);
     }
     .modalHead h3{margin:0;font-size:16px;letter-spacing:-0.02em}
-    .modalHead .sub{
-      font-family:Caveat, cursive;
-      color:var(--muted);
-      font-size:22px;
-      margin-left:10px;
-      font-weight:700;
-    }
+    .modalHead .sub{font-family:Caveat,cursive;color:var(--muted);font-size:22px;font-weight:700}
     .x{
       width:40px;height:40px;border-radius:14px;
       border:1px solid rgba(12,12,13,.10);
       background: rgba(255,255,255,.85);
-      color:var(--text);
       cursor:pointer;
       display:grid;place-items:center;
-      font-size:18px;
+      font-size:18px;font-weight:900;
     }
-    .compareGrid{
-      display:grid;grid-template-columns:1fr 1fr;
-      gap:0;
-    }
-    @media(max-width:860px){.compareGrid{grid-template-columns:1fr}}
-    .compCol{
-      padding:16px;
-      border-right:1px solid rgba(12,12,13,.08);
-    }
-    .compCol:last-child{border-right:0}
-    .compTop{display:flex;gap:12px;align-items:flex-start;}
-    .thumb{
-      width:92px;height:92px;border-radius:18px;
-      background: rgba(12,12,13,.04);
-      border:1px solid rgba(12,12,13,.10);
-      overflow:hidden;
-      flex:0 0 auto;
-    }
-    .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
-    .compInfo .r{color:rgba(12,12,13,.60);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:900}
-    .compInfo .n{font-size:16px;font-weight:900;margin-top:6px;letter-spacing:-0.02em}
-    .compInfo .p{font-size:18px;font-weight:900;margin-top:6px}
-    .pillRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .pill{
-      padding:7px 10px;border-radius:999px;
-      border:1px solid rgba(12,12,13,.10);
-      background: rgba(12,12,13,.04);
-      color:rgba(12,12,13,.62);
-      font-size:12px;font-weight:900;
-    }
-    .pill.ok{background: var(--ok); border-color: rgba(26,160,110,.18); color:rgba(12,12,13,.86)}
-    .pill.bad{background: var(--bad); border-color: rgba(200,60,60,.16); color:rgba(12,12,13,.86)}
-    .table{
-      margin-top:14px;
-      border:1px solid rgba(12,12,13,.08);
-      border-radius:16px;
-      overflow:hidden;
-      background: rgba(255,255,255,.88);
-    }
-    .rowT{
-      display:flex;justify-content:space-between;gap:10px;
-      padding:10px 12px;
-      border-top:1px solid rgba(12,12,13,.06);
-      font-size:13px;
-    }
-    .rowT:first-child{border-top:0;background: rgba(12,12,13,.03);font-weight:900}
-    .rowT .k{color:rgba(12,12,13,.62)}
-    .winner{
-      padding:14px 16px;
-      border-top:1px solid rgba(12,12,13,.08);
-      display:flex;justify-content:space-between;align-items:center;gap:12px;
-      background: rgba(12,12,13,.02);
-    }
-    .winner b{letter-spacing:-0.02em}
-    .winner .scribble{
-      font-family:Caveat, cursive;
-      color:rgba(12,12,13,.62);
-      font-size:22px;
-      font-weight:700;
-    }
-
-    /* Saved */
-    .savedList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-    @media(max-width:860px){.savedList{grid-template-columns:1fr}}
-    .savedItem{
-      padding:14px;border-radius:20px;
-      border:1px solid rgba(12,12,13,.10);
-      background: rgba(255,255,255,.82);
-      box-shadow: 0 16px 40px rgba(12,12,13,.06);
-      display:flex;gap:12px;align-items:flex-start;
-    }
-    .savedItem .thumb2{
-      width:86px;height:86px;border-radius:18px;
-      background: rgba(12,12,13,.04);
-      border:1px solid rgba(12,12,13,.10);
-      overflow:hidden;
-      flex:0 0 auto;
-    }
-    .thumb2 img{width:100%;height:100%;object-fit:cover;display:block;}
-    .savedItem .si h4{margin:0 0 6px;font-size:14px;letter-spacing:-0.02em}
-    .savedItem .si .meta2{color:rgba(12,12,13,.62);font-size:12px}
-    .savedItem .si .scrib{font-family:Caveat,cursive;color:rgba(12,12,13,.62);font-size:22px;margin-top:6px}
-    .savedItem .si .btnRow{display:flex;gap:10px;margin-top:10px}
-    .savedItem .si .btnRow button{width:auto}
-
-    .footerNote{
-      margin-top:18px;
-      color:rgba(12,12,13,.45);
+    .modalBody{padding:16px}
+    .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width: 720px){ .twoCol{grid-template-columns:1fr} }
+    .help{
+      margin-top:10px;
+      color:rgba(12,12,13,.55);
       font-size:12px;
-      line-height:1.45;
+      line-height:1.5;
     }
-
-    /* Loading/errors */
     .toast{
       margin-top:12px;
       padding:12px 14px;
@@ -537,37 +335,35 @@
       border:1px solid rgba(12,12,13,.10);
       background: rgba(255,255,255,.75);
       color:rgba(12,12,13,.70);
-      display:flex;
+      display:none;
       justify-content:space-between;
       gap:12px;
       align-items:center;
     }
-    .toast b{color:rgba(12,12,13,.90)}
   </style>
 </head>
 
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <!-- Upload your logo to: assets/frugal-chic.png -->
-      <div class="brand" role="banner">
+      <div class="brand">
+        <!-- Optional: upload your logo to /assets/frugal-chic.png -->
         <img src="assets/frugal-chic.png" alt="Frugal Chic" onerror="this.style.display='none'">
         <div>
-          <div class="logo">FIBRA</div>
+          <div class="wordmark">FIBRA</div>
           <div class="by">by Frugal Chic</div>
         </div>
       </div>
 
       <div class="nav" role="navigation" aria-label="Primary">
-        <button class="tab active" data-page="discover">Discover</button>
-        <button class="tab" data-page="compare">Compare</button>
-        <button class="tab" data-page="saved">Saved</button>
-        <button class="tab" data-page="settings">Settings</button>
+        <button type="button" class="tab active" data-page="discover">Discover</button>
+        <button type="button" class="tab" data-page="add">Add</button>
+        <button type="button" class="tab" data-page="saved">Saved</button>
+        <button type="button" class="tab" data-page="settings">Settings</button>
       </div>
 
-      <div class="actions">
-        <button class="iconBtn" id="refreshBtn" title="Refresh feed">↻</button>
-        <button class="iconBtn" id="savedBtn" title="Saved">♡</button>
+      <div class="rightActions">
+        <button type="button" class="iconBtn" id="addQuick" title="Add a product">＋</button>
       </div>
     </div>
   </div>
@@ -579,19 +375,16 @@
       <div class="hero">
         <div>
           <h1>Shop by fibre, not hype.</h1>
-          <p>Discovery feed across UK retailers. Filter by your natural-fibre standard (default <b>70%</b>) and compare price vs composition side-by-side.</p>
+          <p>Add products manually for now. FIBRA calculates the natural % and enforces your “mindful shopping” wait.</p>
         </div>
-        <div class="note">materials don’t lie ✍️</div>
+        <div class="scrib">standards are hot ✍️</div>
       </div>
 
       <div class="panel">
         <div class="filters">
           <div class="field">
-            <label>
-              Search
-              <span class="tiny" id="resultsCount"></span>
-            </label>
-            <input id="q" type="text" placeholder="Try: “wool coat”, “linen trousers”, “black knit”…">
+            <label>Search <span class="tiny" id="resultsCount"></span></label>
+            <input id="q" type="text" placeholder="Try: linen, wool coat, black knit…">
           </div>
 
           <div class="field">
@@ -619,79 +412,120 @@
           </div>
 
           <div class="field">
-            <label>
-              Natural fibre threshold
-              <span class="tiny" id="threshLabel">70%</span>
-            </label>
+            <label>Natural threshold <span class="tiny" id="threshLabel">70%</span></label>
             <div class="rangeWrap">
               <input id="threshold" type="range" min="50" max="100" step="1" value="70">
-              <div class="tiny" id="thresholdTiny">≥70%</div>
+              <div class="tiny" id="threshTiny">≥70%</div>
             </div>
           </div>
 
           <div class="field">
-            <label>
-              Max price
-              <span class="tiny" id="priceLabel">£250</span>
-            </label>
+            <label>Max price <span class="tiny" id="priceLabel">£250</span></label>
             <div class="rangeWrap">
-              <input id="maxPrice" type="range" min="30" max="450" step="5" value="250">
-              <div class="tiny" id="maxPriceTiny">≤£250</div>
-            </div>
-          </div>
-
-          <div class="field">
-            <label>Deals</label>
-            <div class="chips" id="dealChips">
-              <div class="chip" data-deal="onSale">On sale <span class="mini">now</span></div>
-              <div class="chip" data-deal="min20">≥20% off <span class="mini">steal</span></div>
+              <input id="maxPrice" type="range" min="30" max="600" step="5" value="250">
+              <div class="tiny" id="priceTiny">≤£250</div>
             </div>
           </div>
 
           <div class="field">
             <label>Fibre focus <span class="tiny">optional</span></label>
-            <div class="chips" id="fibreChips">
-              <div class="chip" data-fibre="linen">Linen <span class="mini">airy</span></div>
-              <div class="chip" data-fibre="wool">Wool <span class="mini">warm</span></div>
-              <div class="chip" data-fibre="cotton">Cotton <span class="mini">easy</span></div>
-              <div class="chip" data-fibre="silk">Silk <span class="mini">lux</span></div>
+            <div class="chipRow" id="fibreChips">
+              <div class="chip" data-f="linen">Linen</div>
+              <div class="chip" data-f="wool">Wool</div>
+              <div class="chip" data-f="cotton">Cotton</div>
+              <div class="chip" data-f="silk">Silk</div>
             </div>
-          </div>
-
-          <div class="field">
-            <label>Feed source</label>
-            <select id="sourceMode">
-              <option value="backend" selected>Backend (real data)</option>
-              <option value="mock">Mock (demo)</option>
-            </select>
           </div>
         </div>
 
-        <div id="toast" class="toast" style="display:none"></div>
+        <div class="toast" id="toast"></div>
+      </div>
+
+      <div id="emptyState" class="panel" style="margin-top:14px;display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-weight:900;letter-spacing:-.02em">No products yet.</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px">Add your first item and it’ll appear here instantly.</div>
+          </div>
+          <button type="button" class="btn" id="emptyAddBtn" style="max-width:220px">Add a product</button>
+        </div>
       </div>
 
       <div class="grid" id="grid"></div>
-
-      <div class="footerNote">
-        If you choose <b>Backend (real data)</b>, set <b>BACKEND_URL</b> in the script below.
-        GitHub Pages stays static; the backend lives on Vercel/Render.
-      </div>
     </section>
 
-    <!-- COMPARE -->
-    <section id="page-compare" class="page">
+    <!-- ADD -->
+    <section id="page-add" class="page">
       <div class="hero">
         <div>
-          <h1>Compare</h1>
-          <p>Pick two items from Discover. We’ll show the fibre facts and call a winner.</p>
+          <h1>Add product</h1>
+          <p>Paste the product URL + image URL, and type the composition. FIBRA will calculate natural %.</p>
         </div>
-        <div class="note">be picky. it’s chic.</div>
+        <div class="scrib">be your own editor ✍️</div>
       </div>
 
       <div class="panel">
-        <p style="margin:0;color:var(--muted);font-size:14px">
-          Use the compare tray at the bottom. When you’ve selected 2 items, hit <b>Compare</b>.
-        </p>
+        <div class="twoCol">
+          <div class="field">
+            <label>Name</label>
+            <input id="pName" type="text" placeholder="e.g. Linen midi dress">
+          </div>
+          <div class="field">
+            <label>Retailer</label>
+            <select id="pRetailer">
+              <option>H&M Premium</option>
+              <option>Nobody’s Child</option>
+              <option>Reformation</option>
+              <option>Abercrombie</option>
+              <option>Massimo Dutti</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Category</label>
+            <select id="pCategory">
+              <option>Outerwear</option>
+              <option>Knitwear</option>
+              <option>Dresses</option>
+              <option>Trousers</option>
+              <option>Tops</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Price (£)</label>
+            <input id="pPrice" type="number" min="0" step="1" placeholder="e.g. 129">
+          </div>
+          <div class="field">
+            <label>Old price (£) <span class="tiny">optional</span></label>
+            <input id="pOldPrice" type="number" min="0" step="1" placeholder="e.g. 169">
+          </div>
+          <div class="field">
+            <label>Image URL</label>
+            <input id="pImage" type="url" placeholder="Paste image address (https://...)">
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label>Product URL</label>
+            <input id="pUrl" type="url" placeholder="Paste retailer link (https://...)">
+          </div>
+
+          <div class="field" style="grid-column:1/-1">
+            <label>Composition</label>
+            <textarea id="pComp" placeholder="Examples:
+100% linen
+72% wool, 23% polyester, 5% polyamide
+85% viscose, 15% polyester"></textarea>
+          </div>
+
+          <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn" id="saveProductBtn" style="max-width:220px">Save product</button>
+            <button type="button" class="btn ghost" id="clearFormBtn" style="max-width:220px">Clear</button>
+          </div>
+
+          <div class="help" style="grid-column:1/-1">
+            Tip: on a product page, press and hold an image → “Copy Image Address” (Safari) to get the image URL.
+          </div>
+        </div>
+
+        <div class="toast" id="addToast"></div>
       </div>
     </section>
 
@@ -700,14 +534,16 @@
       <div class="hero">
         <div>
           <h1>Saved</h1>
-          <p>Your shortlist. High standards, low regrets.</p>
+          <p>This is your mindful shopping list. Saving starts a 30-day wait timer.</p>
         </div>
-        <div class="note">future-you says thanks</div>
+        <div class="scrib">future-you says thanks</div>
       </div>
 
       <div class="savedList" id="savedList"></div>
-      <div class="footerNote" id="savedEmpty" style="display:none">
-        Nothing saved yet. Tap ♡ on any item in Discover.
+
+      <div class="panel" id="savedEmpty" style="margin-top:14px;display:none">
+        <div style="font-weight:900;letter-spacing:-.02em">Nothing saved yet.</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:4px">Go to Discover and tap ♡ to start the 30-day wait.</div>
       </div>
     </section>
 
@@ -718,721 +554,113 @@
           <h1>Settings</h1>
           <p>Set your standard. Your rules.</p>
         </div>
-        <div class="note">standards are hot</div>
+        <div class="scrib">taste + maths</div>
       </div>
 
       <div class="panel" style="max-width:720px">
         <div class="field" style="margin-bottom:14px">
-          <label>
-            Default natural threshold
-            <span class="tiny" id="settingsThreshLabel">70%</span>
-          </label>
+          <label>Default threshold <span class="tiny" id="sThreshLabel">70%</span></label>
           <div class="rangeWrap">
-            <input id="settingsThreshold" type="range" min="50" max="100" step="1" value="70">
-            <div class="tiny" id="settingsThresholdTiny">≥70%</div>
+            <input id="sThreshold" type="range" min="50" max="100" step="1" value="70">
+            <div class="tiny" id="sThreshTiny">≥70%</div>
           </div>
         </div>
 
         <div class="field" style="margin-bottom:14px">
-          <label>Semi-synthetics treatment <span class="tiny">viscose / lyocell / modal</span></label>
+          <label>Semi-synthetics (viscose / lyocell / modal)</label>
           <select id="semiRule">
-            <option value="neutral" selected>Neutral (show separately)</option>
+            <option value="neutral" selected>Neutral (don’t count as natural)</option>
             <option value="count">Count as natural</option>
-            <option value="penalize">Penalise (count as synthetic)</option>
+            <option value="penalize">Count as synthetic</option>
           </select>
         </div>
 
         <div class="field">
-          <label>Retailers <span class="tiny">UK only</span></label>
-          <div class="chips" id="retailerChips">
-            <div class="chip on" data-ret="H&M Premium">H&M Premium</div>
-            <div class="chip on" data-ret="Nobody’s Child">Nobody’s Child</div>
-            <div class="chip on" data-ret="Reformation">Reformation</div>
-            <div class="chip on" data-ret="Abercrombie">Abercrombie</div>
-            <div class="chip on" data-ret="Massimo Dutti">Massimo Dutti</div>
-          </div>
+          <label>Wait period</label>
+          <select id="waitDays">
+            <option value="30" selected>30 days</option>
+            <option value="14">14 days (testing)</option>
+            <option value="7">7 days (testing)</option>
+          </select>
         </div>
 
-        <div style="margin-top:14px;color:var(--muted);font-size:13px;line-height:1.45">
-          <b>Backend URL:</b> edit the constant in the script at the bottom of this file.
+        <div style="margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5">
+          Everything is stored in your browser (localStorage). No accounts yet in V1 — we add those later.
         </div>
       </div>
     </section>
+
   </div>
 
-  <!-- Compare tray -->
-  <div class="tray" aria-live="polite">
-    <div class="tray-inner">
-      <div class="slots">
-        <div class="slot" id="slotA"><div class="dot"></div><div><b>A</b> — pick an item</div></div>
-        <div class="slot" id="slotB"><div class="dot"></div><div><b>B</b> — pick an item</div></div>
-      </div>
-      <div class="tray-actions">
-        <button class="clear" id="clearCompare">Clear</button>
-        <button class="cta" id="openCompare" disabled>Compare (0/2)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Compare modal -->
-  <div class="modal" id="compareModal" role="dialog" aria-modal="true" aria-label="Compare items">
+  <!-- Add Modal (same form as Add page, just quick-access) -->
+  <div class="modal" id="addModal" role="dialog" aria-modal="true" aria-label="Add product">
     <div class="modalCard">
       <div class="modalHead">
-        <h3 style="display:flex;align-items:baseline;gap:10px;margin:0">
-          Compare <span class="sub">materials don’t lie</span>
+        <h3 style="display:flex;gap:10px;align-items:baseline;margin:0">
+          Add product <span class="sub">keep it simple</span>
         </h3>
-        <button class="x" id="closeCompare" aria-label="Close">✕</button>
+        <button type="button" class="x" id="closeAdd">✕</button>
       </div>
-      <div class="compareGrid" id="compareBody"></div>
-      <div class="winner" id="winnerStrip"></div>
+      <div class="modalBody">
+        <div style="color:var(--muted);font-size:13px;line-height:1.5">
+          Use the <b>Add</b> tab for the full form. This button just takes you there.
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn" id="goAddTab" style="max-width:240px">Go to Add tab</button>
+          <button type="button" class="btn ghost" id="closeAdd2" style="max-width:240px">Close</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    /*********************************************************
-     * CONFIG
-     *********************************************************/
-    // Put your deployed backend URL here (Vercel/Render), no trailing slash.
-    // Example: "https://fibra-backend.vercel.app"
-    const BACKEND_URL = "https://YOUR-BACKEND-URL-HERE";
+    /***********************
+     * STORAGE KEYS
+     ***********************/
+    const KEY_PRODUCTS = "fibra_products_v1";
+    const KEY_SAVED = "fibra_saved_v1"; // { [productId]: savedAtMs }
+    const KEY_SETTINGS = "fibra_settings_v1";
 
-    /*********************************************************
-     * MOCK CATALOG (used when Source = Mock)
-     *********************************************************/
-    const MOCK = [
-      {
-        id:"hm-1", retailer:"H&M Premium", category:"Outerwear",
-        name:"Wool-blend long coat", price:179, oldPrice:229,
-        imageUrl:"https://images.unsplash.com/photo-1520975693411-6b195496d571?auto=format&fit=crop&w=1200&q=70",
-        composition:[{name:"Wool",pct:72,cls:"natural"},{name:"Polyester",pct:23,cls:"synthetic"},{name:"Polyamide",pct:5,cls:"synthetic"}],
-        note:"warm, structured", url:"#"
-      },
-      {
-        id:"nbc-1", retailer:"Nobody’s Child", category:"Dresses",
-        name:"Linen midi dress", price:89,
-        imageUrl:"https://images.unsplash.com/photo-1520975958225-6a0d0be4a4b0?auto=format&fit=crop&w=1200&q=70",
-        composition:[{name:"Linen",pct:100,cls:"natural"}],
-        note:"summer staple", url:"#"
-      },
-      {
-        id:"ref-1", retailer:"Reformation", category:"Dresses",
-        name:"Silk slip dress", price:248, oldPrice:310,
-        imageUrl:"https://images.unsplash.com/photo-1520975958125-47bb6b2bb6c1?auto=format&fit=crop&w=1200&q=70",
-        composition:[{name:"Silk",pct:92,cls:"natural"},{name:"Elastane",pct:8,cls:"synthetic"}],
-        note:"lux", url:"#"
-      },
-      {
-        id:"ab-1", retailer:"Abercrombie", category:"Knitwear",
-        name:"Merino crew knit", price:110,
-        imageUrl:"https://images.unsplash.com/photo-1520975922347-4a8f9a5d2e0e?auto=format&fit=crop&w=1200&q=70",
-        composition:[{name:"Merino Wool",pct:100,cls:"natural"}],
-        note:"no itch", url:"#"
-      },
-      {
-        id:"md-2", retailer:"Massimo Dutti", category:"Trousers",
-        name:"Viscose wide-leg trouser", price:99, oldPrice:129,
-        imageUrl:"https://images.unsplash.com/photo-1520975940122-3a0be1c7f0f4?auto=format&fit=crop&w=1200&q=70",
-        composition:[{name:"Viscose",pct:85,cls:"semi"},{name:"Polyester",pct:15,cls:"synthetic"}],
-        note:"flowy", url:"#"
-      },
-    ];
-
-    /*********************************************************
-     * STATE
-     *********************************************************/
-    const state = {
-      page: "discover",
-      query: "",
-      retailer: "all",
-      category: "all",
+    /***********************
+     * DEFAULTS
+     ***********************/
+    const DEFAULT_SETTINGS = {
       threshold: 70,
-      maxPrice: 250,
-      fibreFocus: new Set(),
-      dealFilters: new Set(), // onSale, min20
-      compare: { a: null, b: null },
-      saved: new Set(JSON.parse(localStorage.getItem("fibra_saved") || "[]")),
-      semiRule: "neutral",
-      enabledRetailers: new Set(["H&M Premium","Nobody’s Child","Reformation","Abercrombie","Massimo Dutti"]),
-      sourceMode: "backend", // backend | mock
-      feed: [],
-      isLoading: false,
-      lastError: ""
+      semiRule: "neutral", // neutral | count | penalize
+      waitDays: 30
     };
 
-    /*********************************************************
+    const RETAILERS = ["H&M Premium","Nobody’s Child","Reformation","Abercrombie","Massimo Dutti"];
+    const CATEGORIES = ["Outerwear","Knitwear","Dresses","Trousers","Tops"];
+
+    /***********************
+     * STATE
+     ***********************/
+    const state = {
+      page: "discover",
+      products: [],
+      saved: {}, // id -> savedAt
+      settings: { ...DEFAULT_SETTINGS },
+      filters: {
+        q: "",
+        retailer: "all",
+        category: "all",
+        threshold: 70,
+        maxPrice: 250,
+        fibres: new Set()
+      }
+    };
+
+    /***********************
      * HELPERS
-     *********************************************************/
-    const £ = (n) => "£" + Number(n).toFixed(0);
+     ***********************/
+    const £ = (n) => "£" + Number(n || 0).toFixed(0);
+    const now = () => Date.now();
+    const daysToMs = (d) => d * 24 * 60 * 60 * 1000;
     const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
 
-    function percentOff(item){
-      if(!item.oldPrice || item.oldPrice <= item.price) return 0;
-      return Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100);
-    }
-
-    function calcNaturalPct(item){
-      let natural = 0;
-      for(const c of item.composition || []){
-        if(c.cls === "natural") natural += c.pct;
-        if(c.cls === "semi"){
-          if(state.semiRule === "count") natural += c.pct;
-          if(state.semiRule === "neutral") natural += 0;
-          if(state.semiRule === "penalize") natural += 0;
-        }
-      }
-      return clamp(Math.round(natural), 0, 100);
-    }
-
-    function calcSyntheticPct(item){
-      let syn = 0;
-      for(const c of item.composition || []){
-        if(c.cls === "synthetic") syn += c.pct;
-        if(c.cls === "semi" && state.semiRule === "penalize") syn += c.pct;
-      }
-      return clamp(Math.round(syn), 0, 100);
-    }
-
-    function mainFibre(item){
-      const sorted = [...(item.composition || [])].sort((a,b)=>b.pct-a.pct);
-      return sorted[0]?.name || "—";
-    }
-
-    function annotation(item){
-      const nat = calcNaturalPct(item);
-      const syn = calcSyntheticPct(item);
-      const mf = mainFibre(item).toLowerCase();
-      const off = percentOff(item);
-
-      if(off >= 20) return `${off}% off — still chic`;
-      if(nat >= state.threshold && (mf.includes("linen") || mf.includes("wool") || mf.includes("silk"))) return item.note || "meets the standard";
-      if(syn >= 30) return "synthetic-heavy";
-      if(nat >= state.threshold) return "passes your standard";
-      return "below your standard";
-    }
-
-    function status(item){
-      return calcNaturalPct(item) >= state.threshold ? "pass" : "fail";
-    }
-
-    function matchesQuery(item, q){
-      if(!q) return true;
-      const s = (item.name + " " + item.retailer + " " + item.category + " " + (item.composition||[]).map(x=>x.name).join(" ")).toLowerCase();
-      return s.includes(q.toLowerCase());
-    }
-
-    function matchesFibreFocus(item){
-      if(state.fibreFocus.size === 0) return true;
-      const fibres = (item.composition||[]).map(x=>x.name.toLowerCase());
-      for(const f of state.fibreFocus){
-        if(fibres.some(x=>x.includes(f))) return true;
-      }
-      return false;
-    }
-
-    function matchesDeals(item){
-      if(state.dealFilters.size === 0) return true;
-      const off = percentOff(item);
-      const onSale = off > 0 || !!item.isOnSale;
-      if(state.dealFilters.has("onSale") && !onSale) return false;
-      if(state.dealFilters.has("min20") && off < 20) return false;
-      return true;
-    }
-
-    function filteredFeed(){
-      return (state.feed || [])
-        .filter(p => state.enabledRetailers.has(p.retailer))
-        .filter(p => matchesQuery(p, state.query))
-        .filter(p => state.retailer === "all" ? true : p.retailer === state.retailer)
-        .filter(p => state.category === "all" ? true : p.category === state.category)
-        .filter(p => (p.price ?? 999999) <= state.maxPrice)
-        .filter(p => matchesFibreFocus(p))
-        .filter(p => matchesDeals(p))
-        .sort((a,b)=>{
-          // Sort: passes first, then natural %, then best deal, then lowest price
-          const ap = calcNaturalPct(a) >= state.threshold;
-          const bp = calcNaturalPct(b) >= state.threshold;
-          if(ap !== bp) return ap ? -1 : 1;
-          const na = calcNaturalPct(a), nb = calcNaturalPct(b);
-          if(nb !== na) return nb - na;
-          const da = percentOff(a), db = percentOff(b);
-          if(db !== da) return db - da;
-          return (a.price ?? 999999) - (b.price ?? 999999);
-        });
-    }
-
-    function toast(msg, kind="info"){
-      const el = document.getElementById("toast");
-      el.style.display = "flex";
-      el.innerHTML = `<div>${msg}</div><div style="font-family:Caveat,cursive;font-size:22px">${kind==="error" ? "oops" : "ok"}</div>`;
-      if(kind !== "error"){
-        setTimeout(()=>{ el.style.display="none"; }, 2200);
-      }
-    }
-
-    /*********************************************************
-     * BACKEND FETCH (REAL DATA)
-     *********************************************************/
-    async function loadFromBackend(){
-      if(!BACKEND_URL || BACKEND_URL.includes("YOUR-BACKEND-URL-HERE")){
-        state.lastError = "Backend URL not set. Switch Source to Mock, or set BACKEND_URL in the script.";
-        state.feed = [];
-        return;
-      }
-
-      const params = new URLSearchParams();
-      params.set("q", state.query || "");
-      params.set("retailer", state.retailer === "all" ? "" : state.retailer);
-      params.set("category", state.category === "all" ? "" : state.category);
-      params.set("uk", "1");
-
-      // Optional: send enabled retailers list
-      params.set("retailers", Array.from(state.enabledRetailers).join("|"));
-
-      const url = `${BACKEND_URL}/api/search?${params.toString()}`;
-
-      try{
-        state.isLoading = true;
-        state.lastError = "";
-        toast("Loading real items…", "info");
-
-        const res = await fetch(url, { method:"GET" });
-        if(!res.ok) throw new Error(`Backend error ${res.status}`);
-        const data = await res.json();
-
-        // Expected: { items: [...] }
-        state.feed = Array.isArray(data.items) ? data.items : [];
-        if(state.feed.length === 0){
-          toast("No results yet (try a broader search).", "info");
-        } else {
-          toast(`Loaded ${state.feed.length} items.`, "info");
-        }
-      } catch(err){
-        state.lastError = String(err?.message || err);
-        state.feed = [];
-      } finally {
-        state.isLoading = false;
-      }
-    }
-
-    function loadMock(){
-      state.lastError = "";
-      state.feed = MOCK;
-      toast("Mock mode: demo data loaded.", "info");
-    }
-
-    /*********************************************************
-     * DOM
-     *********************************************************/
-    const grid = document.getElementById("grid");
-    const q = document.getElementById("q");
-    const retailerSel = document.getElementById("retailer");
-    const categorySel = document.getElementById("category");
-    const threshold = document.getElementById("threshold");
-    const threshLabel = document.getElementById("threshLabel");
-    const thresholdTiny = document.getElementById("thresholdTiny");
-    const maxPrice = document.getElementById("maxPrice");
-    const priceLabel = document.getElementById("priceLabel");
-    const maxPriceTiny = document.getElementById("maxPriceTiny");
-    const resultsCount = document.getElementById("resultsCount");
-
-    const slotA = document.getElementById("slotA");
-    const slotB = document.getElementById("slotB");
-    const openCompare = document.getElementById("openCompare");
-    const clearCompare = document.getElementById("clearCompare");
-
-    const modal = document.getElementById("compareModal");
-    const closeCompare = document.getElementById("closeCompare");
-    const compareBody = document.getElementById("compareBody");
-    const winnerStrip = document.getElementById("winnerStrip");
-
-    const savedBtn = document.getElementById("savedBtn");
-    const savedList = document.getElementById("savedList");
-    const savedEmpty = document.getElementById("savedEmpty");
-
-    const settingsThreshold = document.getElementById("settingsThreshold");
-    const settingsThreshLabel = document.getElementById("settingsThreshLabel");
-    const settingsThresholdTiny = document.getElementById("settingsThresholdTiny");
-    const semiRule = document.getElementById("semiRule");
-    const retailerChips = document.getElementById("retailerChips");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const sourceMode = document.getElementById("sourceMode");
-
-    /*********************************************************
-     * NAV
-     *********************************************************/
-    document.querySelectorAll(".tab").forEach(btn=>{
-      btn.addEventListener("click", ()=>setPage(btn.dataset.page));
-    });
-    savedBtn.addEventListener("click", ()=> setPage("saved"));
-
-    function setPage(p){
-      state.page = p;
-      document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.page===p));
-      document.querySelectorAll(".page").forEach(sec=>sec.classList.remove("active"));
-      document.getElementById(`page-${p}`).classList.add("active");
-      if(p==="saved") renderSaved();
-    }
-
-    /*********************************************************
-     * UI EVENTS
-     *********************************************************/
-    q.addEventListener("input", async (e)=>{
-      state.query = e.target.value.trim();
-      await reloadFeedDebounced();
-    });
-
-    retailerSel.addEventListener("change", async (e)=>{ state.retailer = e.target.value; await reloadFeed(); });
-    categorySel.addEventListener("change", async (e)=>{ state.category = e.target.value; await reloadFeed(); });
-
-    threshold.addEventListener("input", (e)=>{
-      state.threshold = Number(e.target.value);
-      settingsThreshold.value = state.threshold;
-      syncThresholdUI();
-      render();
-      renderCompareTray();
-      renderSaved();
-    });
-
-    maxPrice.addEventListener("input", (e)=>{
-      state.maxPrice = Number(e.target.value);
-      syncPriceUI();
-      render();
-    });
-
-    document.getElementById("fibreChips").addEventListener("click", (e)=>{
-      const chip = e.target.closest(".chip");
-      if(!chip) return;
-      const f = chip.dataset.fibre;
-      if(state.fibreFocus.has(f)) state.fibreFocus.delete(f);
-      else state.fibreFocus.add(f);
-      chip.classList.toggle("on");
-      render();
-    });
-
-    document.getElementById("dealChips").addEventListener("click", (e)=>{
-      const chip = e.target.closest(".chip");
-      if(!chip) return;
-      const d = chip.dataset.deal;
-      if(state.dealFilters.has(d)) state.dealFilters.delete(d);
-      else state.dealFilters.add(d);
-      chip.classList.toggle("on");
-      render();
-    });
-
-    settingsThreshold.addEventListener("input", (e)=>{
-      state.threshold = Number(e.target.value);
-      threshold.value = state.threshold;
-      syncThresholdUI();
-      render();
-      renderCompareTray();
-      renderSaved();
-    });
-
-    semiRule.addEventListener("change", (e)=>{
-      state.semiRule = e.target.value;
-      render();
-      renderCompareTray();
-      renderSaved();
-    });
-
-    retailerChips.addEventListener("click", async (e)=>{
-      const chip = e.target.closest(".chip");
-      if(!chip) return;
-      const r = chip.dataset.ret;
-      if(state.enabledRetailers.has(r)) state.enabledRetailers.delete(r);
-      else state.enabledRetailers.add(r);
-      chip.classList.toggle("on");
-      await reloadFeed();
-    });
-
-    refreshBtn.addEventListener("click", async ()=>{ await reloadFeed(true); });
-
-    sourceMode.addEventListener("change", async (e)=>{
-      state.sourceMode = e.target.value;
-      await reloadFeed(true);
-    });
-
-    clearCompare.addEventListener("click", ()=>{
-      state.compare.a = null;
-      state.compare.b = null;
-      renderCompareTray();
-      render();
-    });
-
-    openCompare.addEventListener("click", ()=>{
-      if(!state.compare.a || !state.compare.b) return;
-      openCompareModal();
-    });
-
-    closeCompare.addEventListener("click", closeCompareModal);
-    modal.addEventListener("click", (e)=>{ if(e.target === modal) closeCompareModal(); });
-
-    function openCompareModal(){ modal.classList.add("on"); renderCompareModal(); }
-    function closeCompareModal(){ modal.classList.remove("on"); }
-
-    /*********************************************************
-     * RENDER
-     *********************************************************/
-    function syncThresholdUI(){
-      threshLabel.textContent = state.threshold + "%";
-      thresholdTiny.textContent = "≥" + state.threshold + "%";
-      settingsThreshLabel.textContent = state.threshold + "%";
-      settingsThresholdTiny.textContent = "≥" + state.threshold + "%";
-    }
-    function syncPriceUI(){
-      priceLabel.textContent = £(state.maxPrice);
-      maxPriceTiny.textContent = "≤" + £(state.maxPrice);
-    }
-
-    function render(){
-      const items = filteredFeed();
-      resultsCount.textContent = items.length + " results";
-
-      if(state.lastError){
-        toast(`<b>Backend:</b> ${state.lastError}`, "error");
-      }
-
-      grid.innerHTML = items.map(renderCard).join("");
-      attachCardHandlers();
-      renderCompareTray();
-    }
-
-    function renderCard(item){
-      const nat = calcNaturalPct(item);
-      const pass = nat >= state.threshold;
-      const saved = state.saved.has(item.id);
-      const inCompare = (state.compare.a?.id===item.id) || (state.compare.b?.id===item.id);
-      const anno = annotation(item);
-      const off = percentOff(item);
-      const hasDeal = off > 0 || !!item.isOnSale;
-
-      return `
-        <article class="card" data-id="${item.id}">
-          <div class="img">
-            <img src="${item.imageUrl || ""}" alt="${escapeHtml(item.name || "Item")}" loading="lazy" onerror="this.style.display='none'">
-            <div class="badges">
-              <div class="badge">${nat}% <small>natural</small></div>
-              <div class="status ${pass ? "pass":"fail"}">${pass ? "Pass":"Below"}</div>
-            </div>
-            ${hasDeal ? `<div class="dealBadge"><b>${off ? off + "% off" : "Sale"}</b></div>` : ""}
-          </div>
-
-          <div class="cardBody">
-            <div class="retailer">${escapeHtml(item.retailer || "")}</div>
-            <div class="title">${escapeHtml(item.name || "")}</div>
-
-            <div class="priceRow">
-              <div class="price">
-                ${£(item.price ?? 0)}
-                ${item.oldPrice ? `<span class="old">${£(item.oldPrice)}</span>` : ""}
-              </div>
-              <div class="meta">${escapeHtml(item.category || "—")} • main: <b>${escapeHtml(mainFibre(item))}</b></div>
-            </div>
-
-            <div class="anno">${escapeHtml(anno)}</div>
-
-            <div class="cardActions">
-              <button class="btn compareBtn ${inCompare ? "on":""}" data-action="compare">
-                ${inCompare ? "Added to Compare":"Add to Compare"}
-              </button>
-              <button class="btn secondary saveBtn ${saved ? "on":""}" data-action="save" aria-label="Save">
-                ${saved ? "♥":"♡"}
-              </button>
-              ${item.url ? `<a class="btn ghost" style="width:auto" href="${item.url}" target="_blank" rel="noreferrer">View</a>` : ``}
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    function attachCardHandlers(){
-      grid.querySelectorAll(".card").forEach(card=>{
-        const id = card.dataset.id;
-        const item = (state.feed || []).find(x=>x.id===id) || MOCK.find(x=>x.id===id);
-        if(!item) return;
-
-        card.querySelector("[data-action='save']").addEventListener("click", (e)=>{
-          e.stopPropagation();
-          toggleSave(item);
-        });
-
-        card.querySelector("[data-action='compare']").addEventListener("click", (e)=>{
-          e.stopPropagation();
-          addToCompare(item);
-        });
-
-        card.addEventListener("click", ()=>{
-          addToCompare(item);
-        });
-      });
-    }
-
-    function renderCompareTray(){
-      const a = state.compare.a;
-      const b = state.compare.b;
-
-      slotA.classList.toggle("filled", !!a);
-      slotB.classList.toggle("filled", !!b);
-
-      slotA.innerHTML = a
-        ? `<div class="dot"></div><div><b>A</b> — ${escapeHtml(a.retailer)}<div style="color:rgba(12,12,13,.60);font-size:12px">${escapeHtml(a.name)}</div></div>`
-        : `<div class="dot"></div><div><b>A</b> — pick an item</div>`;
-
-      slotB.innerHTML = b
-        ? `<div class="dot"></div><div><b>B</b> — ${escapeHtml(b.retailer)}<div style="color:rgba(12,12,13,.60);font-size:12px">${escapeHtml(b.name)}</div></div>`
-        : `<div class="dot"></div><div><b>B</b> — pick an item</div>`;
-
-      const count = (a?1:0) + (b?1:0);
-      openCompare.disabled = count !== 2;
-      openCompare.textContent = `Compare (${count}/2)`;
-    }
-
-    function renderCompareModal(){
-      const a = state.compare.a;
-      const b = state.compare.b;
-      if(!a || !b) return;
-
-      compareBody.innerHTML = `
-        ${renderCompareCol(a, "A")}
-        ${renderCompareCol(b, "B")}
-      `;
-
-      // Winner logic: passes threshold first, then higher natural, then best deal, then cheaper
-      const aPass = calcNaturalPct(a) >= state.threshold;
-      const bPass = calcNaturalPct(b) >= state.threshold;
-      const aNat = calcNaturalPct(a), bNat = calcNaturalPct(b);
-      const aOff = percentOff(a), bOff = percentOff(b);
-
-      let winnerText = "";
-      if(aPass && !bPass) winnerText = `Winner: <b>A</b> — meets your standard.`;
-      else if(!aPass && bPass) winnerText = `Winner: <b>B</b> — meets your standard.`;
-      else if(aNat !== bNat) winnerText = `Winner: <b>${aNat > bNat ? "A":"B"}</b> — higher natural fibre (${Math.abs(aNat-bNat)}% difference).`;
-      else if(aOff !== bOff) winnerText = `Winner: <b>${aOff > bOff ? "A":"B"}</b> — better deal (${Math.abs(aOff-bOff)}% difference).`;
-      else winnerText = `Winner: <b>${(a.price ?? 999999) < (b.price ?? 999999) ? "A":"B"}</b> — same standard, lower price.`;
-
-      winnerStrip.innerHTML = `
-        <div>
-          ${winnerText}
-          <div class="scribble">taste + maths. devastating combo.</div>
-        </div>
-        <div style="display:flex;gap:10px">
-          <button class="btn ghost" onclick="toggleSaveFromCompare('${a.id}')">Save A</button>
-          <button class="btn ghost" onclick="toggleSaveFromCompare('${b.id}')">Save B</button>
-        </div>
-      `;
-    }
-
-    function renderCompareCol(item, label){
-      const nat = calcNaturalPct(item);
-      const syn = calcSyntheticPct(item);
-      const pass = nat >= state.threshold;
-
-      const compRows = (item.composition || [])
-        .slice()
-        .sort((x,y)=>y.pct-x.pct)
-        .map(c => `<div class="rowT"><div class="k">${escapeHtml(c.name)} <span style="color:rgba(12,12,13,.45);font-size:12px">(${escapeHtml(c.cls)})</span></div><div><b>${c.pct}%</b></div></div>`)
-        .join("");
-
-      return `
-        <div class="compCol">
-          <div class="compTop">
-            <div class="thumb">${item.imageUrl ? `<img src="${item.imageUrl}" alt="${escapeHtml(item.name)}" loading="lazy">` : ""}</div>
-            <div class="compInfo">
-              <div class="r">${label} • ${escapeHtml(item.retailer)}</div>
-              <div class="n">${escapeHtml(item.name)}</div>
-              <div class="p">${£(item.price ?? 0)}</div>
-              <div class="pillRow">
-                <div class="pill ${pass ? "ok":"bad"}">${nat}% natural</div>
-                <div class="pill">${syn}% synthetic</div>
-                <div class="pill">main: ${escapeHtml(mainFibre(item))}</div>
-                ${percentOff(item) ? `<div class="pill">-${percentOff(item)}%</div>` : ""}
-              </div>
-            </div>
-          </div>
-
-          <div class="table">
-            <div class="rowT"><div class="k">Fibre breakdown</div><div></div></div>
-            ${compRows || `<div class="rowT"><div class="k">No composition found</div><div></div></div>`}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderSaved(){
-      const items = (state.feed.length ? state.feed : MOCK).filter(x=>state.saved.has(x.id));
-      savedList.innerHTML = items.map(item=>{
-        const nat = calcNaturalPct(item);
-        const pass = nat >= state.threshold;
-        return `
-          <div class="savedItem">
-            <div class="thumb2">${item.imageUrl ? `<img src="${item.imageUrl}" alt="${escapeHtml(item.name)}" loading="lazy">` : ""}</div>
-            <div class="si" style="flex:1">
-              <h4>${escapeHtml(item.name)}</h4>
-              <div class="meta2">${escapeHtml(item.retailer)} • ${£(item.price ?? 0)} • <b>${nat}% natural</b> • ${pass ? "Pass":"Below"}</div>
-              <div class="scrib">${escapeHtml(annotation(item))}</div>
-              <div class="btnRow">
-                <button class="btn" onclick="addToCompareFromSaved('${item.id}')">Add to Compare</button>
-                <button class="btn secondary on" onclick="removeSaved('${item.id}')">♥</button>
-                ${item.url ? `<a class="btn ghost" href="${item.url}" target="_blank" rel="noreferrer">View</a>` : ``}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      savedEmpty.style.display = items.length ? "none" : "block";
-    }
-
-    /*********************************************************
-     * ACTIONS
-     *********************************************************/
-    function persistSaved(){
-      localStorage.setItem("fibra_saved", JSON.stringify(Array.from(state.saved)));
-    }
-
-    function toggleSave(item){
-      if(state.saved.has(item.id)) state.saved.delete(item.id);
-      else state.saved.add(item.id);
-      persistSaved();
-      render();
-      if(state.page==="saved") renderSaved();
-    }
-
-    function addToCompare(item){
-      if(state.compare.a?.id === item.id){ state.compare.a = null; renderCompareTray(); render(); return; }
-      if(state.compare.b?.id === item.id){ state.compare.b = null; renderCompareTray(); render(); return; }
-
-      if(!state.compare.a) state.compare.a = item;
-      else if(!state.compare.b) state.compare.b = item;
-      else state.compare.a = item;
-
-      renderCompareTray();
-      render();
-    }
-
-    // expose for inline onclick
-    window.toggleSaveFromCompare = function(id){
-      const item = (state.feed || []).find(x=>x.id===id) || MOCK.find(x=>x.id===id);
-      if(item) toggleSave(item);
-    }
-
-    window.addToCompareFromSaved = function(id){
-      const item = (state.feed || []).find(x=>x.id===id) || MOCK.find(x=>x.id===id);
-      if(!item) return;
-      setPage("discover");
-      addToCompare(item);
-      if(state.compare.a && state.compare.b) openCompareModal();
-    }
-
-    window.removeSaved = function(id){
-      state.saved.delete(id);
-      persistSaved();
-      render();
-      renderSaved();
-    }
-
-    function escapeHtml(str){
-      return String(str || "")
+    function esc(s){
+      return String(s ?? "")
         .replaceAll("&","&amp;")
         .replaceAll("<","&lt;")
         .replaceAll(">","&gt;")
@@ -1440,50 +668,621 @@
         .replaceAll("'","&#039;");
     }
 
-    /*********************************************************
-     * RELOAD FEED
-     *********************************************************/
-    async function reloadFeed(force=false){
-      if(state.sourceMode === "mock"){
-        loadMock();
-        render();
+    function toast(el, msg, kind="info"){
+      el.style.display = "flex";
+      el.innerHTML = `<div>${msg}</div><div style="font-family:Caveat,cursive;font-size:22px">${kind==="error" ? "oops" : "ok"}</div>`;
+      if(kind !== "error"){
+        setTimeout(()=>{ el.style.display="none"; }, 2200);
+      }
+    }
+
+    /***********************
+     * COMPOSITION PARSER
+     * Input: "72% wool, 23% polyester, 5% polyamide"
+     ***********************/
+    const NATURAL = ["cotton","linen","wool","merino","cashmere","silk","hemp","alpaca","mohair","down","leather"];
+    const SYNTH = ["polyester","polyamide","nylon","acrylic","elastane","spandex","polyurethane"];
+    const SEMI  = ["viscose","rayon","lyocell","tencel","modal","cupro","acetate"];
+
+    function classifyMaterial(name){
+      const n = name.toLowerCase();
+      if (NATURAL.some(x=>n.includes(x))) return "natural";
+      if (SYNTH.some(x=>n.includes(x))) return "synthetic";
+      if (SEMI.some(x=>n.includes(x))) return "semi";
+      return "other";
+    }
+
+    function parseComposition(text){
+      const t = String(text || "").toLowerCase();
+      // Find patterns like "72% wool" or "72 % wool"
+      const re = /(\d{1,3})\s*%?\s*([a-z][a-z\s\-\/&]+?)(?=(\d{1,3}\s*%|$|,|;|\n))/g;
+      const parts = [];
+      let m;
+      while((m = re.exec(t)) !== null){
+        const pct = clamp(parseInt(m[1],10),0,100);
+        const name = (m[2] || "").trim().replace(/\s+/g," ");
+        if(!name) continue;
+        parts.push({ name: titleCase(name), pct, cls: classifyMaterial(name) });
+      }
+      // If someone wrote "100% linen" without separators, it still works.
+      // If no match, return empty
+      return parts;
+    }
+
+    function titleCase(s){
+      return String(s).split(" ").map(w => w ? w[0].toUpperCase()+w.slice(1) : "").join(" ");
+    }
+
+    function calcNaturalPct(product){
+      let natural = 0;
+      for(const c of product.composition){
+        if(c.cls === "natural") natural += c.pct;
+        if(c.cls === "semi"){
+          if(state.settings.semiRule === "count") natural += c.pct;
+          if(state.settings.semiRule === "neutral") natural += 0;
+          if(state.settings.semiRule === "penalize") natural += 0;
+        }
+      }
+      return clamp(Math.round(natural),0,100);
+    }
+
+    function calcSyntheticPct(product){
+      let syn = 0;
+      for(const c of product.composition){
+        if(c.cls === "synthetic") syn += c.pct;
+        if(c.cls === "semi" && state.settings.semiRule === "penalize") syn += c.pct;
+      }
+      return clamp(Math.round(syn),0,100);
+    }
+
+    function mainFibre(product){
+      const sorted = [...product.composition].sort((a,b)=>b.pct-a.pct);
+      return sorted[0]?.name || "—";
+    }
+
+    function percentOff(p){
+      if(!p.oldPrice || p.oldPrice <= p.price) return 0;
+      return Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+    }
+
+    function passes(product){
+      return calcNaturalPct(product) >= state.filters.threshold;
+    }
+
+    function annotation(product){
+      const nat = calcNaturalPct(product);
+      const syn = calcSyntheticPct(product);
+      const off = percentOff(product);
+      if(off >= 20) return `${off}% off — still chic`;
+      if(nat >= state.filters.threshold) return "passes your standard";
+      if(syn >= 30) return "synthetic-heavy";
+      return "below your standard";
+    }
+
+    /***********************
+     * LOAD / SAVE
+     ***********************/
+    function loadAll(){
+      // Settings
+      const s = safeJson(localStorage.getItem(KEY_SETTINGS));
+      state.settings = { ...DEFAULT_SETTINGS, ...(s || {}) };
+
+      // Products
+      const p = safeJson(localStorage.getItem(KEY_PRODUCTS));
+      state.products = Array.isArray(p) ? p : [];
+
+      // Saved map
+      const saved = safeJson(localStorage.getItem(KEY_SAVED));
+      state.saved = (saved && typeof saved === "object") ? saved : {};
+
+      // Filters default from settings
+      state.filters.threshold = state.settings.threshold;
+
+      // If no products, seed 1–2 examples so you see something
+      if(state.products.length === 0){
+        seedExamples();
+        persistProducts();
+      }
+    }
+
+    function safeJson(x){
+      try{ return JSON.parse(x); } catch { return null; }
+    }
+
+    function persistProducts(){
+      localStorage.setItem(KEY_PRODUCTS, JSON.stringify(state.products));
+    }
+    function persistSaved(){
+      localStorage.setItem(KEY_SAVED, JSON.stringify(state.saved));
+    }
+    function persistSettings(){
+      localStorage.setItem(KEY_SETTINGS, JSON.stringify(state.settings));
+    }
+
+    function seedExamples(){
+      state.products = [
+        makeProduct({
+          name:"Wool-blend long coat",
+          retailer:"Massimo Dutti",
+          category:"Outerwear",
+          price:199,
+          oldPrice:249,
+          imageUrl:"https://images.unsplash.com/photo-1520975693411-6b195496d571?auto=format&fit=crop&w=1200&q=70",
+          url:"https://www.massimodutti.com/gb/women/new-collection-n4487",
+          compositionText:"72% wool, 23% polyester, 5% polyamide"
+        }),
+        makeProduct({
+          name:"Linen midi dress",
+          retailer:"Nobody’s Child",
+          category:"Dresses",
+          price:89,
+          oldPrice:null,
+          imageUrl:"https://images.unsplash.com/photo-1520975958225-6a0d0be4a4b0?auto=format&fit=crop&w=1200&q=70",
+          url:"https://nobodyschild.com",
+          compositionText:"100% linen"
+        })
+      ];
+    }
+
+    /***********************
+     * PRODUCT MODEL
+     ***********************/
+    function uid(){
+      return "p_" + Math.random().toString(16).slice(2) + "_" + Date.now().toString(16);
+    }
+
+    function makeProduct({name, retailer, category, price, oldPrice, imageUrl, url, compositionText}){
+      const comp = parseComposition(compositionText);
+      return {
+        id: uid(),
+        name: String(name||"").trim(),
+        retailer: retailer || RETAILERS[0],
+        category: category || CATEGORIES[0],
+        price: Number(price || 0),
+        oldPrice: oldPrice === null || oldPrice === "" || typeof oldPrice === "undefined" ? null : Number(oldPrice),
+        imageUrl: String(imageUrl||"").trim(),
+        url: String(url||"").trim(),
+        compositionText: String(compositionText||"").trim(),
+        composition: comp
+      };
+    }
+
+    /***********************
+     * NAV
+     ***********************/
+    function setPage(page){
+      state.page = page;
+      document.querySelectorAll(".tab").forEach(b=>{
+        b.classList.toggle("active", b.dataset.page === page);
+      });
+      document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+      document.getElementById("page-"+page).classList.add("active");
+
+      // Page-specific render
+      if(page === "discover") renderDiscover();
+      if(page === "saved") renderSaved();
+      if(page === "settings") renderSettingsUI();
+      if(page === "add") renderAddUI();
+    }
+
+    /***********************
+     * FILTERS + RENDER DISCOVER
+     ***********************/
+    function matchesQuery(p, q){
+      if(!q) return true;
+      const s = (p.name+" "+p.retailer+" "+p.category+" "+p.compositionText).toLowerCase();
+      return s.includes(q.toLowerCase());
+    }
+
+    function matchesFibreFocus(p){
+      if(state.filters.fibres.size === 0) return true;
+      const txt = (p.compositionText||"").toLowerCase();
+      for(const f of state.filters.fibres){
+        if(txt.includes(f)) return true;
+      }
+      return false;
+    }
+
+    function filteredProducts(){
+      return state.products
+        .filter(p=>matchesQuery(p, state.filters.q))
+        .filter(p=>state.filters.retailer === "all" ? true : p.retailer === state.filters.retailer)
+        .filter(p=>state.filters.category === "all" ? true : p.category === state.filters.category)
+        .filter(p=>(p.price||0) <= state.filters.maxPrice)
+        .filter(p=>matchesFibreFocus(p))
+        .sort((a,b)=>{
+          const ap = passes(a), bp = passes(b);
+          if(ap !== bp) return ap ? -1 : 1;
+          const na = calcNaturalPct(a), nb = calcNaturalPct(b);
+          if(nb !== na) return nb - na;
+          const da = percentOff(a), db = percentOff(b);
+          if(db !== da) return db - da;
+          return (a.price||0) - (b.price||0);
+        });
+    }
+
+    function renderDiscover(){
+      const grid = document.getElementById("grid");
+      const empty = document.getElementById("emptyState");
+      const count = document.getElementById("resultsCount");
+
+      const items = filteredProducts();
+      count.textContent = `${items.length} results`;
+
+      empty.style.display = (state.products.length === 0) ? "block" : "none";
+
+      grid.innerHTML = items.map(p=>{
+        const nat = calcNaturalPct(p);
+        const pass = nat >= state.filters.threshold;
+        const saved = !!state.saved[p.id];
+        const off = percentOff(p);
+        const hasDeal = off > 0;
+
+        return `
+          <article class="card" data-id="${p.id}">
+            <div class="img">
+              ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">` : ``}
+              <div class="badges">
+                <div class="badge">${nat}% <small>natural</small></div>
+                <div class="status ${pass ? "pass":"fail"}">${pass ? "Pass":"Below"}</div>
+              </div>
+              ${hasDeal ? `<div class="deal">-${off}% off</div>` : ``}
+            </div>
+
+            <div class="body">
+              <div class="ret">${esc(p.retailer)}</div>
+              <div class="title">${esc(p.name)}</div>
+
+              <div class="row">
+                <div class="price">${£(p.price)}${p.oldPrice ? `<span class="old">${£(p.oldPrice)}</span>` : ``}</div>
+                <div class="meta">${esc(p.category)} • main: <b>${esc(mainFibre(p))}</b></div>
+              </div>
+
+              <div class="anno">${esc(annotation(p))}</div>
+
+              <div class="actions">
+                <button type="button" class="btn secondary saveBtn ${saved ? "on":""}" data-action="save" aria-label="Save">
+                  ${saved ? "♥":"♡"}
+                </button>
+                ${p.url ? `<a class="btn ghost" href="${esc(p.url)}" target="_blank" rel="noreferrer">View</a>` : ``}
+                <button type="button" class="btn" data-action="edit">Edit</button>
+                <button type="button" class="btn" data-action="delete">Delete</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Attach handlers
+      grid.querySelectorAll(".card").forEach(card=>{
+        const id = card.dataset.id;
+        const p = state.products.find(x=>x.id===id);
+        if(!p) return;
+
+        card.querySelector("[data-action='save']").addEventListener("click",(e)=>{
+          e.stopPropagation();
+          toggleSave(p.id);
+        });
+
+        card.querySelector("[data-action='edit']").addEventListener("click",(e)=>{
+          e.stopPropagation();
+          fillFormForEdit(p.id);
+          setPage("add");
+        });
+
+        card.querySelector("[data-action='delete']").addEventListener("click",(e)=>{
+          e.stopPropagation();
+          removeProduct(p.id);
+        });
+      });
+    }
+
+    /***********************
+     * SAVED (30-day wait)
+     ***********************/
+    function toggleSave(productId){
+      if(state.saved[productId]){
+        delete state.saved[productId];
+      }else{
+        state.saved[productId] = now();
+      }
+      persistSaved();
+      if(state.page === "discover") renderDiscover();
+      if(state.page === "saved") renderSaved();
+    }
+
+    function waitStatus(savedAt){
+      const waitMs = daysToMs(Number(state.settings.waitDays || 30));
+      const elapsed = now() - savedAt;
+      const remaining = waitMs - elapsed;
+      const unlocked = remaining <= 0;
+      const daysLeft = Math.max(0, Math.ceil(remaining / daysToMs(1)));
+      return { unlocked, daysLeft };
+    }
+
+    function renderSaved(){
+      const list = document.getElementById("savedList");
+      const empty = document.getElementById("savedEmpty");
+
+      const ids = Object.keys(state.saved);
+      if(ids.length === 0){
+        empty.style.display = "block";
+        list.innerHTML = "";
+        return;
+      }
+      empty.style.display = "none";
+
+      const items = ids
+        .map(id=>{
+          const p = state.products.find(x=>x.id===id);
+          if(!p) return null;
+          return { p, savedAt: state.saved[id] };
+        })
+        .filter(Boolean)
+        .sort((a,b)=>b.savedAt - a.savedAt);
+
+      list.innerHTML = items.map(({p, savedAt})=>{
+        const nat = calcNaturalPct(p);
+        const pass = nat >= state.filters.threshold;
+        const { unlocked, daysLeft } = waitStatus(savedAt);
+        const off = percentOff(p);
+
+        return `
+          <div class="savedItem">
+            <div class="thumb">
+              ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">` : ``}
+            </div>
+            <div style="flex:1">
+              <h4>${esc(p.name)}</h4>
+              <div class="savedMeta">
+                ${esc(p.retailer)} • ${£(p.price)}${p.oldPrice ? ` (was ${£(p.oldPrice)})` : ``}${off ? ` • -${off}%` : ``}<br>
+                <b>${nat}% natural</b> • ${pass ? "Pass":"Below"} • Saved: ${new Date(savedAt).toLocaleDateString()}
+              </div>
+              <div class="savedScrib">
+                ${unlocked ? "wait complete — you may buy" : `${daysLeft} day${daysLeft===1?"":"s"} left`}
+              </div>
+
+              <div class="rowBtns">
+                ${unlocked && p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noreferrer" style="max-width:220px">Buy now</a>` : `<button type="button" class="btn" disabled style="opacity:.5;max-width:220px">Locked</button>`}
+                <button type="button" class="btn ghost" onclick="toggleSaveFromUI('${p.id}')">Remove</button>
+                <button type="button" class="btn ghost" onclick="fillFormForEdit('${p.id}'); setPage('add');">Edit</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.toggleSaveFromUI = (id)=>toggleSave(id);
+
+    /***********************
+     * ADD / EDIT PRODUCT
+     ***********************/
+    let editingId = null;
+
+    function clearForm(){
+      editingId = null;
+      document.getElementById("pName").value = "";
+      document.getElementById("pRetailer").value = RETAILERS[0];
+      document.getElementById("pCategory").value = CATEGORIES[0];
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pOldPrice").value = "";
+      document.getElementById("pImage").value = "";
+      document.getElementById("pUrl").value = "";
+      document.getElementById("pComp").value = "";
+    }
+
+    function fillFormForEdit(id){
+      const p = state.products.find(x=>x.id===id);
+      if(!p) return;
+      editingId = id;
+      document.getElementById("pName").value = p.name;
+      document.getElementById("pRetailer").value = p.retailer;
+      document.getElementById("pCategory").value = p.category;
+      document.getElementById("pPrice").value = p.price || "";
+      document.getElementById("pOldPrice").value = p.oldPrice ?? "";
+      document.getElementById("pImage").value = p.imageUrl || "";
+      document.getElementById("pUrl").value = p.url || "";
+      document.getElementById("pComp").value = p.compositionText || "";
+    }
+    window.fillFormForEdit = fillFormForEdit;
+
+    function saveProductFromForm(){
+      const name = document.getElementById("pName").value.trim();
+      const retailer = document.getElementById("pRetailer").value;
+      const category = document.getElementById("pCategory").value;
+      const price = document.getElementById("pPrice").value;
+      const oldPrice = document.getElementById("pOldPrice").value;
+      const imageUrl = document.getElementById("pImage").value.trim();
+      const url = document.getElementById("pUrl").value.trim();
+      const compositionText = document.getElementById("pComp").value.trim();
+
+      const addToast = document.getElementById("addToast");
+
+      if(!name){
+        toast(addToast, "<b>Name</b> is required.", "error");
+        return;
+      }
+      if(!price || Number(price) <= 0){
+        toast(addToast, "<b>Price</b> must be a number.", "error");
+        return;
+      }
+      const comp = parseComposition(compositionText);
+      if(comp.length === 0){
+        toast(addToast, "Composition looks unparsed. Try: <b>72% wool, 28% polyester</b>", "error");
         return;
       }
 
-      await loadFromBackend();
-      if(state.lastError){
-        // fallback: keep it usable
-        toast("Backend not ready. Switch Source to Mock for now.", "error");
-        state.feed = MOCK;
+      if(editingId){
+        const idx = state.products.findIndex(x=>x.id===editingId);
+        if(idx >= 0){
+          state.products[idx] = {
+            ...state.products[idx],
+            name, retailer, category,
+            price: Number(price),
+            oldPrice: oldPrice ? Number(oldPrice) : null,
+            imageUrl, url,
+            compositionText,
+            composition: comp
+          };
+        }
+      }else{
+        state.products.push(makeProduct({name, retailer, category, price, oldPrice: oldPrice ? Number(oldPrice) : null, imageUrl, url, compositionText}));
       }
-      render();
+
+      persistProducts();
+      toast(addToast, editingId ? "Updated." : "Saved.", "info");
+      editingId = null;
+
+      // show results
+      renderDiscover();
+      setTimeout(()=>setPage("discover"), 250);
     }
 
-    let _debounce;
-    async function reloadFeedDebounced(){
-      clearTimeout(_debounce);
-      _debounce = setTimeout(()=>reloadFeed(), 250);
+    function removeProduct(id){
+      if(!confirm("Delete this product?")) return;
+      state.products = state.products.filter(p=>p.id !== id);
+      if(state.saved[id]){ delete state.saved[id]; persistSaved(); }
+      persistProducts();
+      renderDiscover();
+      if(state.page === "saved") renderSaved();
     }
 
-    /*********************************************************
-     * INIT
-     *********************************************************/
+    function renderAddUI(){
+      // no-op: form fields are the UI
+    }
+
+    /***********************
+     * SETTINGS
+     ***********************/
+    function renderSettingsUI(){
+      document.getElementById("sThreshold").value = state.settings.threshold;
+      document.getElementById("semiRule").value = state.settings.semiRule;
+      document.getElementById("waitDays").value = String(state.settings.waitDays);
+      syncThresholdLabels();
+    }
+
+    function syncThresholdLabels(){
+      document.getElementById("threshLabel").textContent = state.filters.threshold + "%";
+      document.getElementById("threshTiny").textContent = "≥" + state.filters.threshold + "%";
+      document.getElementById("sThreshLabel").textContent = state.settings.threshold + "%";
+      document.getElementById("sThreshTiny").textContent = "≥" + state.settings.threshold + "%";
+    }
+    function syncPriceLabels(){
+      document.getElementById("priceLabel").textContent = £(state.filters.maxPrice);
+      document.getElementById("priceTiny").textContent = "≤" + £(state.filters.maxPrice);
+    }
+
+    /***********************
+     * MODAL
+     ***********************/
+    const addModal = document.getElementById("addModal");
+    function openAddModal(){ addModal.classList.add("on"); }
+    function closeAddModal(){ addModal.classList.remove("on"); }
+
+    /***********************
+     * INIT + EVENTS
+     ***********************/
     function init(){
-      // init from UI defaults
-      state.semiRule = semiRule.value;
-      state.sourceMode = sourceMode.value;
+      loadAll();
 
-      syncThresholdUI();
-      syncPriceUI();
-
-      // enable retailer chips already on
-      document.querySelectorAll("#retailerChips .chip").forEach(ch=>{
-        const r = ch.dataset.ret;
-        if(ch.classList.contains("on")) state.enabledRetailers.add(r);
+      // Wire nav
+      document.querySelectorAll(".tab").forEach(btn=>{
+        btn.addEventListener("click", ()=>setPage(btn.dataset.page));
       });
 
-      reloadFeed(true);
-      renderSaved();
+      // Quick add button
+      document.getElementById("addQuick").addEventListener("click", ()=>{
+        // Open modal that routes to Add tab
+        openAddModal();
+      });
+      document.getElementById("closeAdd").addEventListener("click", closeAddModal);
+      document.getElementById("closeAdd2").addEventListener("click", closeAddModal);
+      document.getElementById("goAddTab").addEventListener("click", ()=>{
+        closeAddModal();
+        setPage("add");
+      });
+      addModal.addEventListener("click", (e)=>{ if(e.target === addModal) closeAddModal(); });
+
+      // Empty state add
+      document.getElementById("emptyAddBtn").addEventListener("click", ()=>setPage("add"));
+
+      // Filters
+      document.getElementById("q").addEventListener("input",(e)=>{
+        state.filters.q = e.target.value.trim();
+        renderDiscover();
+      });
+      document.getElementById("retailer").addEventListener("change",(e)=>{
+        state.filters.retailer = e.target.value;
+        renderDiscover();
+      });
+      document.getElementById("category").addEventListener("change",(e)=>{
+        state.filters.category = e.target.value;
+        renderDiscover();
+      });
+
+      const threshold = document.getElementById("threshold");
+      threshold.value = state.filters.threshold;
+      threshold.addEventListener("input",(e)=>{
+        state.filters.threshold = Number(e.target.value);
+        syncThresholdLabels();
+        renderDiscover();
+        if(state.page === "saved") renderSaved();
+      });
+
+      const maxPrice = document.getElementById("maxPrice");
+      maxPrice.value = state.filters.maxPrice;
+      maxPrice.addEventListener("input",(e)=>{
+        state.filters.maxPrice = Number(e.target.value);
+        syncPriceLabels();
+        renderDiscover();
+      });
+
+      // Fibre chips
+      document.getElementById("fibreChips").addEventListener("click",(e)=>{
+        const chip = e.target.closest(".chip");
+        if(!chip) return;
+        const f = chip.dataset.f;
+        if(state.filters.fibres.has(f)) state.filters.fibres.delete(f);
+        else state.filters.fibres.add(f);
+        chip.classList.toggle("on");
+        renderDiscover();
+      });
+
+      // Add form
+      document.getElementById("saveProductBtn").addEventListener("click", saveProductFromForm);
+      document.getElementById("clearFormBtn").addEventListener("click", clearForm);
+
+      // Settings
+      const sThreshold = document.getElementById("sThreshold");
+      sThreshold.addEventListener("input",(e)=>{
+        state.settings.threshold = Number(e.target.value);
+        state.filters.threshold = state.settings.threshold;
+        document.getElementById("threshold").value = state.filters.threshold;
+        persistSettings();
+        syncThresholdLabels();
+        renderDiscover();
+        if(state.page === "saved") renderSaved();
+      });
+
+      document.getElementById("semiRule").addEventListener("change",(e)=>{
+        state.settings.semiRule = e.target.value;
+        persistSettings();
+        renderDiscover();
+        if(state.page === "saved") renderSaved();
+      });
+
+      document.getElementById("waitDays").addEventListener("change",(e)=>{
+        state.settings.waitDays = Number(e.target.value);
+        persistSettings();
+        if(state.page === "saved") renderSaved();
+      });
+
+      // Initial label sync + render
+      syncThresholdLabels();
+      syncPriceLabels();
+      renderDiscover();
+      renderSettingsUI();
     }
 
     window.addEventListener("DOMContentLoaded", init);
